@@ -1,0 +1,42 @@
+{
+  "credential_access": {
+    "rule": null,
+    "f1": 0.0,
+    "prec": 0.0,
+    "rec": 0.0,
+    "fpr": 0.0,
+    "rules_tested": 25
+  },
+  "execution": {
+    "rule": null,
+    "f1": 0.0,
+    "prec": 0.0,
+    "rec": 0.0,
+    "fpr": 0.0,
+    "rules_tested": 25
+  },
+  "lateral_movement": {
+    "rule": null,
+    "f1": 0.0,
+    "prec": 0.0,
+    "rec": 0.0,
+    "fpr": 0.0,
+    "rules_tested": 25
+  },
+  "persistence": {
+    "rule": null,
+    "f1": 0.0,
+    "prec": 0.0,
+    "rec": 0.0,
+    "fpr": 0.0,
+    "rules_tested": 8
+  },
+  "discovery": {
+    "rule": null,
+    "f1": 0.0,
+    "prec": 0.0,
+    "rec": 0.0,
+    "fpr": 0.0,
+    "rules_tested": 22
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "timestamp": "2026-12-21T22:39:04",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "results": [
+    {
+      "file": "AutomatedTestingTools/PanacheSysmon_vs_AtomicRedTeam01.evtx",
+      "events_parsed": 30,
+      "valid_json": true,
+      "latency_s": 17.45,
+      "verification": {
+        "citations_checked": 9,
+        "citations_grounded": 9,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1050",
+        "T1060"
+      ],
+      "severity": "high"
+    },
+    {
+      "file": "Command and Control/DE_RDP_Tunnel_5156.evtx",
+      "events_parsed": 30,
+      "valid_json": true,
+      "latency_s": 13.37,
+      "verification": {
+        "citations_checked": 15,
+        "citations_grounded": 9,
+        "grounding_pct": 60.0,
+        "hallucination_count": 6,
+        "hallucinations": [
+          "Image:\\device\\harddiskvolume1\\windows\\system32\\svchost.exe",
+          "Image:\\device\\harddiskvolume1\\windows\\system32\\lsass.exe",
+          "Image:System",
+          "IP:10.0.2.17",
+          "IP:10.255.255.255",
+          "IP:127.0.0.2"
+        ]
+      },
+      "mitre": [
+        "T1046",
+        "T1055"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Credential Access/4794_DSRM_password_change_t1098.evtx",
+      "events_parsed": 1,
+      "valid_json": true,
+      "latency_s": 4.68,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1098"
+      ],
+      "severity": "high"
+    },
+    {
+      "file": "Defense Evasion/DE_104_system_log_cleared.evtx",
+      "events_parsed": 1,
+      "valid_json": true,
+      "latency_s": 4.33,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1070"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Discovery/4799_remote_local_groups_enumeration.evtx",
+      "events_parsed": 5,
+      "valid_json": true,
+      "latency_s": 8.52,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1069"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Execution/Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+      "events_parsed": 8,
+      "valid_json": true,
+      "latency_s": 9.63,
+      "verification": {
+        "citations_checked": 9,
+        "citations_grounded": 9,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1059",
+        "T1117"
+      ],
+      "severity": "high"
+    }
+  ]
+}

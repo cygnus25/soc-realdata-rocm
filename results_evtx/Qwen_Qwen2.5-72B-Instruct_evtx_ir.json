@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-12-21T22:52:04",
+  "model": "Qwen/Qwen2.5-72B-Instruct",
+  "results": [
+    {
+      "file": "AutomatedTestingTools/PanacheSysmon_vs_AtomicRedTeam01.evtx",
+      "events_parsed": 30,
+      "valid_json": false,
+      "latency_s": 47.1,
+      "verification": {
+        "citations_checked": 0,
+        "citations_grounded": 0,
+        "grounding_pct": 0.0,
+        "hallucination_count": 0,
+        "hallucinations": [
+          "invalid_json"
+        ]
+      },
+      "mitre": [],
+      "severity": ""
+    },
+    {
+      "file": "Command and Control/DE_RDP_Tunnel_5156.evtx",
+      "events_parsed": 30,
+      "valid_json": false,
+      "latency_s": 47.15,
+      "verification": {
+        "citations_checked": 0,
+        "citations_grounded": 0,
+        "grounding_pct": 0.0,
+        "hallucination_count": 0,
+        "hallucinations": [
+          "invalid_json"
+        ]
+      },
+      "mitre": [],
+      "severity": ""
+    },
+    {
+      "file": "Credential Access/4794_DSRM_password_change_t1098.evtx",
+      "events_parsed": 1,
+      "valid_json": true,
+      "latency_s": 11.36,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1098"
+      ],
+      "severity": "high"
+    },
+    {
+      "file": "Defense Evasion/DE_104_system_log_cleared.evtx",
+      "events_parsed": 1,
+      "valid_json": true,
+      "latency_s": 11.38,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1070"
+      ],
+      "severity": "high"
+    },
+    {
+      "file": "Discovery/4799_remote_local_groups_enumeration.evtx",
+      "events_parsed": 5,
+      "valid_json": true,
+      "latency_s": 21.69,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1069"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Execution/Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+      "events_parsed": 8,
+      "valid_json": true,
+      "latency_s": 33.88,
+      "verification": {
+        "citations_checked": 10,
+        "citations_grounded": 10,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1123",
+        "T1059",
+        "T1078"
+      ],
+      "severity": "high"
+    }
+  ]
+}

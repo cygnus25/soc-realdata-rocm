@@ -1,0 +1,18 @@
+title: Suspicious svchost Execution with Unusual Call Trace
+id: 1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p
+status: experimental
+description: Detects suspicious execution of svchost.exe with an unusual call trace pattern that may indicate command execution or other malicious activity.
+logsource:
+  category: process_creation
+  product: windows
+tags:
+  - attack.t1059
+detection:
+  selection:
+    Image|endswith: '\svchost.exe'
+    ParentImage|endswith: '\svchost.exe'
+    CommandLine|contains|all:
+      - 'C:\windows\SYSTEM32\ntdll.dll'
+      - 'C:\windows\SYSTEM32\psmserviceexthost.dll'
+  condition: selection
+level: medium

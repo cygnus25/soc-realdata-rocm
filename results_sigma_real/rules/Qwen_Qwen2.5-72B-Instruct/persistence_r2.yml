@@ -1,0 +1,28 @@
+title: Suspicious Registry Modification for Persistence
+id: 1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p
+status: experimental
+description: Detects suspicious registry modifications that could be used for persistence mechanisms, particularly in the context of Exchange Server and other critical system components.
+logsource:
+  category: registry
+  product: windows
+tags:
+  - attack.t1547
+detection:
+  selection1:
+    EventID: 13
+    Channel: Microsoft-Windows-Sysmon/Operational
+    TargetObject|contains:
+      - "HKLM\\SOFTWARE\\Microsoft\\ExchangeServer"
+      - "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+      - "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run"
+  selection2:
+    EventID: 10
+    Channel: Microsoft-Windows-Sysmon/Operational
+    SourceImage|contains:
+      - "C:\\Windows\\system32\\svchost.exe"
+      - "C:\\Windows\\system32\\rundll32.exe"
+    TargetImage|contains:
+      - "C:\\Windows\\Sysmon.exe"
+      - "C:\\Windows\\system32\\winlogon.exe"
+  condition: selection1 or selection2
+level: medium

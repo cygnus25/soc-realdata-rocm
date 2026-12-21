@@ -1,0 +1,176 @@
+{
+  "timestamp": "2026-12-21T22:38:05",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "results": [
+    {
+      "tactic": "credential_access",
+      "mitre": "T1003",
+      "datasets": [
+        "empire_shell_rubeus_asktgt_ptt.zip",
+        "empire_over_pth_patch_lsass.zip"
+      ],
+      "eval_attack_count": 17,
+      "benign_loghub_count": 600,
+      "r1": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "prec": 100.0,
+        "rec": 100.0,
+        "f1": 100.0,
+        "fpr": 0.0
+      },
+      "r2": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 17,
+        "fp": 0,
+        "fn": 0,
+        "prec": 100.0,
+        "rec": 100.0,
+        "f1": 100.0,
+        "fpr": 0.0
+      }
+    },
+    {
+      "tactic": "execution",
+      "mitre": "T1059",
+      "datasets": [
+        "empire_launcher_vbs.zip",
+        "psh_python_webserver.zip",
+        "cmd_sharpview_pcre_net.zip"
+      ],
+      "eval_attack_count": 17,
+      "benign_loghub_count": 600,
+      "r1": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 15,
+        "fp": 550,
+        "fn": 2,
+        "prec": 2.7,
+        "rec": 88.2,
+        "f1": 5.2,
+        "fpr": 91.7
+      },
+      "r2": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 15,
+        "fp": 550,
+        "fn": 2,
+        "prec": 2.7,
+        "rec": 88.2,
+        "f1": 5.2,
+        "fpr": 91.7
+      }
+    },
+    {
+      "tactic": "lateral_movement",
+      "mitre": "T1021",
+      "datasets": [
+        "aadinternals_export_adfsdatabaseconfig_remotely.zip"
+      ],
+      "eval_attack_count": 7,
+      "benign_loghub_count": 600,
+      "r1": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "prec": 0.0,
+        "rec": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      },
+      "r2": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "prec": 0.0,
+        "rec": 0.0,
+        "f1": 0.0,
+        "fpr": 0.0
+      }
+    },
+    {
+      "tactic": "persistence",
+      "mitre": "T1547",
+      "datasets": [
+        "proxylogon_ssrf_rce_poc.zip",
+        "empire_schtasks_creation_execution_elevated_user.zip"
+      ],
+      "eval_attack_count": 17,
+      "benign_loghub_count": 600,
+      "r1": {
+        "valid": false,
+        "error": "YAML: while scanning a double-quoted scalar\n  in \"<unicode string>\", line 14, column 9:\n          - \"\\Microsoft\\\"\n            ^\nfound unknown escape character 'M'\n  in \"<unicode string>\", line 14, column 11:\n          - \"\\Microsoft\\\"\n              ^",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "f1": 0.0,
+        "prec": 0.0,
+        "rec": 0.0,
+        "fpr": 0.0,
+        "mitre_ok": false
+      },
+      "r2": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 3,
+        "fp": 0,
+        "fn": 14,
+        "prec": 100.0,
+        "rec": 17.6,
+        "f1": 30.0,
+        "fpr": 0.0
+      }
+    },
+    {
+      "tactic": "discovery",
+      "mitre": "T1087",
+      "datasets": [
+        "covenant_getdomaingroup_ldap_searchrequest_domain_admins.zip",
+        "cmd_discover_iexplorer_version_registry.zip"
+      ],
+      "eval_attack_count": 17,
+      "benign_loghub_count": 600,
+      "r1": {
+        "valid": false,
+        "error": "Trailing tokens: ['selection2']",
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "f1": 0.0,
+        "prec": 0.0,
+        "rec": 0.0,
+        "fpr": 0.0,
+        "mitre_ok": true
+      },
+      "r2": {
+        "valid": true,
+        "error": null,
+        "mitre_ok": true,
+        "tp": 15,
+        "fp": 355,
+        "fn": 2,
+        "prec": 4.1,
+        "rec": 88.2,
+        "f1": 7.8,
+        "fpr": 59.2
+      }
+    }
+  ]
+}

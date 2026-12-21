@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-21T23:02:03",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "mode": "baseline",
+  "n": 192,
+  "tp": 23,
+  "fp": 4,
+  "fn": 49,
+  "tn": 116,
+  "accuracy": 72.4,
+  "precision": 85.2,
+  "recall": 31.9,
+  "f1": 46.5,
+  "fpr": 3.3,
+  "fp_by_source": {
+    "loghub_apache": "0/40",
+    "loghub_linux": "2/40",
+    "loghub_openssh": "2/40"
+  },
+  "mitre_exact_pct": 29.2,
+  "deprecated_ids": 0,
+  "valid_json_pct": 100.0,
+  "strict_schema_pct": 100.0,
+  "avg_latency_s": 0.985,
+  "med_latency_s": 0.982,
+  "est_cost_per_1k_usd": 0.54,
+  "hourly_rate_usd": 1.99
+}

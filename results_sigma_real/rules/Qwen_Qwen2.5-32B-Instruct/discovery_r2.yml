@@ -1,0 +1,25 @@
+title: Discovery via Registry and Process Access
+id: 4f2a3b5c-1234-5678-90ab-cdef12345678
+status: experimental
+description: Detects discovery activities involving registry access and process access that are indicative of reconnaissance behavior.
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection1:
+    - EventID: 12
+    - Image: System
+    - TargetObject|contains: HKLM\System\CurrentControlSet\Control\hivelist\\REGISTRY\MACHINE\DRIVERS
+  selection2:
+    - EventID: 10
+    - SourceImage|endswith: svchost.exe
+    - TargetImage|endswith: svchost.exe
+    - GrantedAccess: 0x1000
+    - CallTrace|contains: ntdll.dll
+  condition: 1 of selection*
+falsepositives:
+  - Legitimate system processes may trigger this rule.
+tags:
+  - attack.t1087
+  - attack.discovery
+level: medium

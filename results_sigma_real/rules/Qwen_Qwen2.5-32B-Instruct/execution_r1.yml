@@ -1,0 +1,22 @@
+title: Suspicious Process Creation with Specific Call Trace
+id: 8f2b7d5a-3e4f-4b5a-9c6d-ef7a8b9c0d1e
+status: experimental
+description: Detects process creation events with a specific call trace indicative of malicious activity.
+logsource:
+  product: windows
+  service: sysmon
+  definition: 'EventID=1'
+detection:
+  selection:
+    - Channel: 'Microsoft-Windows-Sysmon/Operational'
+    - EventID: 1
+    - SourceImage|contains: 'C:\\windows\\system32\\svchost.exe'
+    - TargetImage|contains: 'C:\\windows\\system32\\svchost.exe'
+    - GrantedAccess: '0x1000'
+    - CallTrace|contains: 'C:\\windows\\SYSTEM32\\ntdll.dll+9c534|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+222a3|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+1a172|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+19e3b|C:\\windows\\SYSTEM32\\psmserviceexthost.dll+1931'
+  condition: selection
+falsepositives:
+  - May occur if legitimate software uses similar call traces.
+level: high
+tags:
+  - attack.t1059

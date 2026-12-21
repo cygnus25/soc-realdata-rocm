@@ -1,0 +1,18 @@
+title: Persistence via Scheduled Task Creation
+id: 4c4b7d5a-2a3b-4c4d-5e6f-7a8b9c0d1e2f
+status: experimental
+description: Detects the creation of scheduled tasks which is commonly used for persistence.
+tags:
+  - attack.t1547
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 13
+    Image|contains:
+      - "\\Microsoft\\"
+    TargetObject|contains:
+      - "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Schedule\\TaskCache\\Tasks\\"
+  condition: selection
+level: high

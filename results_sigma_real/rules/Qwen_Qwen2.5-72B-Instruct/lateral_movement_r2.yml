@@ -1,0 +1,30 @@
+title: Suspicious Process Creation Indicative of Lateral Movement
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects suspicious process creation patterns that may indicate lateral movement, such as unusual command line arguments or process spawning behavior.
+logsource:
+  category: process_creation
+  product: windows
+tags:
+  - attack.t1021
+detection:
+  selection1:
+    EventID: 4688
+    CommandLine|contains:
+      - "1432"
+      - "3960"
+  selection2:
+    EventID: 10
+    SourceImage: 'C:\Windows\system32\svchost.exe'
+    TargetImage: 'C:\Windows\Sysmon.exe'
+    GrantedAccess: '0x1000'
+  selection3:
+    EventID: 12
+    Image:
+      - 'C:\Windows\ADFS\Microsoft.IdentityServer.ServiceHost.exe'
+      - 'C:\Windows\WID\Binn\sqlservr.exe'
+    TargetObject|contains:
+      - 'HKLM\System\CurrentControlSet\Services\Tcpip\Parameters'
+      - 'HKU\S-1-5-80-1184457765-4068085190-3456807688-2200952327-3769537534\Software\Microsoft\Windows\CurrentVersion\WinTrust\Trust Providers\Software Publish'
+  condition: selection1 or selection2 or selection3
+level: medium

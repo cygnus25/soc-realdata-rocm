@@ -1,0 +1,27 @@
+title: Lateral Movement via Remote Service Execution
+id: 7b1e2d5a-3a4b-4c5d-6e7f-8a9b0c1d2e3f
+status: experimental
+description: Detects potential lateral movement through remote service execution based on specific command line patterns and process creation events.
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_1:
+    EventID: 4688
+    Channel: Security
+    CommandLine:
+      - '1432'
+      - '3960'
+  selection_2:
+    EventID: 10
+    Channel: Microsoft-Windows-Sysmon/Operational
+    SourceImage: C:\\Windows\\system32\\svchost.exe
+    TargetImage: C:\\Windows\\Sysmon.exe
+    GrantedAccess: 0x1000
+    CallTrace: C:\\Windows\\SYSTEM32\\ntdll.dll+9fdb4|C:\\Windows\\System32\\KERNELBASE.dll+6c2d5|c:\\windows\\system32\\lsm.dll+f526|C:\\Windows\\System32\\RPCRT4.dll+784a3|C:\\Windows\\System32\\RPCRT4.dll+d9f9a|C:\\Windows\\System32\\RPCRT4.dll+1ac60|C:\\Windows\\System32
+  condition: selection_1 or selection_2
+falsepositives:
+  - Legitimate remote service management activities may trigger this rule.
+level: high
+tags:
+  - attack.t1021

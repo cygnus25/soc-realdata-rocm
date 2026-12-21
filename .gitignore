@@ -1,0 +1,5 @@
+real_data/
+__pycache__/
+*.pyc
+.env
+*.evtx

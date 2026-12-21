@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-21T22:37:16",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "n": 120,
+  "tp": 38,
+  "fp": 3,
+  "fn": 2,
+  "tn": 77,
+  "precision": 92.7,
+  "recall": 95.0,
+  "f1": 93.8,
+  "easy_ham_fpr": 0.0,
+  "hard_ham_fpr": 7.5,
+  "fp_easy": 0,
+  "easy_n": 40,
+  "fp_hard": 3,
+  "hard_n": 40,
+  "valid_json_pct": 98.3,
+  "avg_latency_s": 1.138
+}

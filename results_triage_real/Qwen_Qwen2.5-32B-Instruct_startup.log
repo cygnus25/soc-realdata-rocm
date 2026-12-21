@@ -1,0 +1,15 @@
+Starting Qwen/Qwen2.5-32B-Instruct on rocm/vllm:latest (port 8000, max_model_len=16384)...
+bef887677e1459a103a2760ceb439e03bb9b6465cef57a8de92e14b05c49a56c
+Ready in 171s!
+GPU: 0
+    MEM_USAGE:
+        TOTAL_VRAM: 196288 MB
+        USED_VRAM: 172446 MB
+        FREE_VRAM: 23842 MB
+        TOTAL_VISIBLE_VRAM: 196288 MB
+        USED_VISIBLE_VRAM: 172446 MB
+        FREE_VISIBLE_VRAM: 23842 MB
+        TOTAL_GTT: 120805 MB
+        USED_GTT: 22 MB
+        FREE_GTT: 120783 MB
+

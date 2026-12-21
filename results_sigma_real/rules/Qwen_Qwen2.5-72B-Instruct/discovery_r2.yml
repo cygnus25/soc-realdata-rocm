@@ -1,0 +1,15 @@
+title: Registry Hive List Access Indicative of Discovery
+id: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+status: experimental
+description: Detects access to the registry hive list, which may indicate an attempt to discover system information or perform reconnaissance.
+logsource:
+  category: windows_registry
+  product: windows
+tags:
+  - attack.t1087
+detection:
+  selection:
+    EventID: 10
+    TargetObject|contains: "\\REGISTRY\\MACHINE\\SYSTEM\\CurrentControlSet\\Control\\hivelist"
+  condition: selection
+level: medium

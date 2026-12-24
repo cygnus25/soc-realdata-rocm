@@ -1,0 +1,147 @@
+{
+  "timestamp": "2026-12-24T08:53:31",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "results": [
+    {
+      "file": "AutomatedTestingTools/PanacheSysmon_vs_AtomicRedTeam01.evtx",
+      "events_parsed": 30,
+      "valid_json": false,
+      "latency_s": 5.37,
+      "verification": {
+        "citations_checked": 0,
+        "citations_grounded": 0,
+        "grounding_pct": 0.0,
+        "hallucination_count": 0,
+        "hallucinations": [
+          "invalid_json"
+        ]
+      },
+      "mitre": [],
+      "severity": ""
+    },
+    {
+      "file": "Command and Control/DE_RDP_Tunnel_5156.evtx",
+      "events_parsed": 30,
+      "valid_json": true,
+      "latency_s": 3.17,
+      "verification": {
+        "citations_checked": 15,
+        "citations_grounded": 15,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1021",
+        "T1041"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Credential Access/4794_DSRM_password_change_t1098.evtx",
+      "events_parsed": 1,
+      "valid_json": true,
+      "latency_s": 1.12,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1098"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Defense Evasion/DE_104_system_log_cleared.evtx",
+      "events_parsed": 1,
+      "valid_json": true,
+      "latency_s": 1.07,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1070"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Discovery/4799_remote_local_groups_enumeration.evtx",
+      "events_parsed": 5,
+      "valid_json": true,
+      "latency_s": 2.04,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1097"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Execution/Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+      "events_parsed": 8,
+      "valid_json": true,
+      "latency_s": 3.0,
+      "verification": {
+        "citations_checked": 8,
+        "citations_grounded": 8,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1059",
+        "T1098",
+        "T1106"
+      ],
+      "severity": "medium"
+    },
+    {
+      "file": "Lateral Movement/DFIR_RDP_Client_TimeZone_RdpCoreTs_104_example.evtx",
+      "events_parsed": 21,
+      "valid_json": true,
+      "latency_s": 4.69,
+      "verification": {
+        "citations_checked": 2,
+        "citations_grounded": 2,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1070"
+      ],
+      "severity": "low"
+    },
+    {
+      "file": "Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx",
+      "events_parsed": 23,
+      "valid_json": true,
+      "latency_s": 2.83,
+      "verification": {
+        "citations_checked": 11,
+        "citations_grounded": 11,
+        "grounding_pct": 100.0,
+        "hallucination_count": 0,
+        "hallucinations": []
+      },
+      "mitre": [
+        "T1059",
+        "T1543",
+        "T1547"
+      ],
+      "severity": "high"
+    }
+  ]
+}

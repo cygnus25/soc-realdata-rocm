@@ -65,6 +65,18 @@ Companion repos: [private-log-triage](https://github.com/cygnus25/private-log-tr
 
 All 105 tested `SigmaHQ` rules scored `0.0%` under naive raw-text matching because real rules require **structured SIEM field mapping** (`pySigma` / Winlogbeat).
 
+## v4 Fixes (2026-12-24)
+
+Both open bugs documented in the initial run are now resolved and verified on real data (MI300X, `ROCm 10.2`):
+
+1. **Real `pySigma` structured `SigmaHQ` matching** ([bench_sigma_pysigma.py](bench_sigma_pysigma.py), `results_sigma_real/sigmahq_pysigma_v4.json`):
+   - Replaces the old `0.0%` raw-text matcher with `pysigma==2.5.0` + `pysigma-backend-sqlite==2.3.0` against real `NextronSystems/evtx-baseline` Windows benign events.
+   - Jumped **`0.0% -> 21.2%` mean best F1** (`7/21` real OTRF tasks hit, **`0.00%` FPR** across all 21 tasks), including `proc_creation_win_net_groups_and_accounts_recon.yml` (**`100.0%` F1**), `proc_creation_win_winrm_remote_powershell_session_process.yml` (**`88.9%` F1**), `proc_creation_win_susp_local_system_owner_account_discovery.yml` (**`80.0%` F1**), `proc_creation_win_pua_seatbelt.yml` (**`66.7%` F1**), and `proc_creation_win_hktl_rubeus.yml` (**`50.0%` F1**).
+2. **WFP `5156` EVTX IR verifier fix** ([bench_evtx_ir.py](bench_evtx_ir.py), `results_evtx_v4/`):
+   - Added `SourceAddress`, `DestAddress`, `SourcePort`, `DestPort`, `Protocol`, and `Application` extraction.
+   - `Qwen2.5-7B-Instruct`: **`15/15` (`100.0%`)** grounded on `DE_RDP_Tunnel_5156.evtx` (**`42/42` grounded** across all 7 valid-JSON captures; 1 invalid JSON on `PanacheSysmon`).
+   - `Qwen2.5-32B-Instruct`: **`8/8` valid JSON**, **`55/55` (`100.0%`)** grounded across 7 of 8 captures, and **`16/19` (`84.2%`)** on `DE_RDP_Tunnel_5156.evtx` (the remaining 3 flagged tokens are real IPv6 addresses `fe80::80ac:4126:fa58:1b81`, `ff02::1:2`, and `::`, because the IP verifier regex currently matches IPv4 only).
+
 ## Quick Start (Linux MI300X)
 
 ```bash

@@ -73,15 +73,20 @@ def parse_evtx_file(path: Path, max_events: int = 35) -> tuple[list[dict[str, An
             if host:
                 truth["hosts"].add(host.lower())
             for k, v in data_map.items():
-                if k in ("Image", "ParentImage", "SourceImage", "TargetImage", "NewProcessName", "ParentProcessName"):
+                if k in ("Image", "ParentImage", "SourceImage", "TargetImage", "NewProcessName", "ParentProcessName", "Application"):
                     truth["images"].add(Path(v.replace("\\", "/")).name.lower())
                     truth["images"].add(v.lower())
-                if k in ("SourceIp", "DestinationIp", "IpAddress", "WorkstationName"):
+                if k in ("SourceIp", "DestinationIp", "IpAddress", "WorkstationName", "SourceAddress", "DestAddress"):
                     for ip in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", v):
                         truth["ips"].add(ip)
 
             compact = {"time": ts, "EventID": eid, "Channel": chan, "Computer": host}
-            for k in ("Image", "CommandLine", "ParentImage", "SourceImage", "TargetImage", "TargetObject", "TargetFilename", "SourceIp", "DestinationIp", "DestinationPort", "User", "ServiceName", "ShareName", "GrantedAccess", "LogonType"):
+            for k in (
+                "Image", "CommandLine", "ParentImage", "SourceImage", "TargetImage",
+                "TargetObject", "TargetFilename", "SourceIp", "DestinationIp", "DestinationPort",
+                "SourceAddress", "DestAddress", "SourcePort", "DestPort", "Protocol", "Application",
+                "User", "ServiceName", "ShareName", "GrantedAccess", "LogonType",
+            ):
                 if k in data_map:
                     compact[k] = data_map[k]
             if len(compact) == 4 and data_map:

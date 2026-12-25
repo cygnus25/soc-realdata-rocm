@@ -4,6 +4,8 @@
 
 Companion repos: [private-log-triage](https://github.com/cygnus25/private-log-triage), [sigma-rocm-bench](https://github.com/cygnus25/sigma-rocm-bench), [phish-triage-rocm](https://github.com/cygnus25/phish-triage-rocm), and [log-triage-lora-rocm](https://github.com/cygnus25/log-triage-lora-rocm).
 
+![Real-data SOC benchmarks: synthetic vs. real F1 and v4/IPv6 verifier fixes](assets/soc-realdata-findings.svg)
+
 > [!WARNING]
 > Run `fetch_datasets.sh` **strictly on Linux**. Real attack captures (`.evtx`) may trigger Windows Defender quarantine on local PCs and are excluded by `.gitignore`.
 

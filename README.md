@@ -75,7 +75,10 @@ Both open bugs documented in the initial run are now resolved and verified on re
 2. **WFP `5156` EVTX IR verifier fix** ([bench_evtx_ir.py](bench_evtx_ir.py), `results_evtx_v4/`):
    - Added `SourceAddress`, `DestAddress`, `SourcePort`, `DestPort`, `Protocol`, and `Application` extraction.
    - `Qwen2.5-7B-Instruct`: **`15/15` (`100.0%`)** grounded on `DE_RDP_Tunnel_5156.evtx` (**`42/42` grounded** across all 7 valid-JSON captures; 1 invalid JSON on `PanacheSysmon`).
-   - `Qwen2.5-32B-Instruct`: **`8/8` valid JSON**, **`55/55` (`100.0%`)** grounded across 7 of 8 captures, and **`16/19` (`84.2%`)** on `DE_RDP_Tunnel_5156.evtx` (the remaining 3 flagged tokens are real IPv6 addresses `fe80::80ac:4126:fa58:1b81`, `ff02::1:2`, and `::`, because the IP verifier regex currently matches IPv4 only).
+   - `Qwen2.5-32B-Instruct`: **`8/8` valid JSON**, **`55/55` (`100.0%`)** grounded across 7 of 8 captures, and **`16/19` (`84.2%`)** on `DE_RDP_Tunnel_5156.evtx` (the remaining 3 flagged tokens were real IPv6 addresses `fe80::80ac:4126:fa58:1b81`, `ff02::1:2`, and `::` missed by the old IPv4-only regex).
+3. **IPv6 verifier fix (`ipaddress.ip_address()`, [results_evtx_v4/ipv6_5156_recheck.json](results_evtx_v4/ipv6_5156_recheck.json)):**
+   - Replaced the IPv4-only check in [bench_evtx_ir.py](bench_evtx_ir.py) with stdlib `ipaddress.ip_address()`.
+   - Re-verified on `DE_RDP_Tunnel_5156.evtx` (`30` events, `11` ground-truth IPs including `::`, `fe80::80ac:4126:fa58:1b81`, `ff02::1:2`, `ff02::1:3`): **`4/4` (`100.0%`) grounded, `0` hallucinations**.
 
 ## Quick Start (Linux MI300X)
 

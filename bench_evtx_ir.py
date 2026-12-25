@@ -9,6 +9,7 @@ IP address, and hostname back against the actual parsed EVTX records.
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import re
 import time
@@ -77,8 +78,16 @@ def parse_evtx_file(path: Path, max_events: int = 35) -> tuple[list[dict[str, An
                     truth["images"].add(Path(v.replace("\\", "/")).name.lower())
                     truth["images"].add(v.lower())
                 if k in ("SourceIp", "DestinationIp", "IpAddress", "WorkstationName", "SourceAddress", "DestAddress"):
-                    for ip in re.findall(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", v):
-                        truth["ips"].add(ip)
+                    # Support both IPv4 and IPv6 addresses (e.g. WFP 5156 fe80::..., ff02::1:2, ::)
+                    for tok in re.split(r"[\s,;()\[\]]+", v.strip()):
+                        cand = tok.split("%", 1)[0]
+                        if not cand:
+                            continue
+                        try:
+                            truth["ips"].add(str(ipaddress.ip_address(cand)).lower())
+                            truth["ips"].add(cand.lower())
+                        except ValueError:
+                            pass
 
             compact = {"time": ts, "EventID": eid, "Channel": chan, "Computer": host}
             for k in (
@@ -143,7 +152,12 @@ def verify_report(report: dict[str, Any], truth: dict[str, set[str]]) -> dict[st
         if not s:
             continue
         checked += 1
-        if s in truth["ips"]:
+        s_low = s.split("%", 1)[0].lower()
+        try:
+            s_norm = str(ipaddress.ip_address(s_low)).lower()
+        except ValueError:
+            s_norm = s_low
+        if s_low in truth["ips"] or s_norm in truth["ips"]:
             grounded += 1
         else:
             hallucinations.append(f"IP:{ip}")
